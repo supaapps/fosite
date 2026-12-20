@@ -1,6 +1,6 @@
 // Copyright © 2024 Ory Corp
 // SPDX-License-Identifier: Apache-2.0
-
+// Modified by Platform93 for go-jose v4.
 package jwt
 
 import (
@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/go-jose/go-jose/v3"
+	"github.com/go-jose/go-jose/v4"
 
 	"github.com/ory/fosite/internal/gen"
 
@@ -79,7 +79,7 @@ func TestAssign(t *testing.T) {
 }
 
 func TestGenerateJWT(t *testing.T) {
-	var key interface{} = gen.MustRSAKey()
+	var key interface{}
 	for k, tc := range []struct {
 		d        string
 		strategy Signer
@@ -124,6 +124,7 @@ func TestGenerateJWT(t *testing.T) {
 		},
 	} {
 		t.Run(fmt.Sprintf("case=%d/strategy=%s", k, tc.d), func(t *testing.T) {
+			key = gen.MustRSAKey()
 			claims := &JWTClaims{
 				ExpiresAt: time.Now().UTC().Add(time.Hour),
 			}
@@ -154,6 +155,13 @@ func TestGenerateJWT(t *testing.T) {
 
 			// Reset private key
 			tc.resetKey(tc.strategy)
+			if tc.d == "ES256JWTStrategy" {
+				other, _, err := tc.strategy.Generate(context.TODO(), claims.ToMapClaims(), header)
+				require.NoError(t, err)
+				_, err = tc.strategy.Decode(context.TODO(), other)
+				require.Error(t, err)
+				key = gen.MustRSAKey()
+			}
 
 			// Lets validate the exp claim
 			claims = &JWTClaims{

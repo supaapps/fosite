@@ -1,6 +1,6 @@
 // Copyright © 2024 Ory Corp
 // SPDX-License-Identifier: Apache-2.0
-
+// Modified by Platform93 for go-jose v4.
 // Package jwt is able to generate and validate json web tokens.
 // Follows https://tools.ietf.org/html/draft-ietf-oauth-json-web-token-32
 
@@ -14,7 +14,7 @@ import (
 	"crypto/sha256"
 	"strings"
 
-	"github.com/go-jose/go-jose/v3"
+	"github.com/go-jose/go-jose/v4"
 
 	"github.com/ory/x/errorsx"
 
