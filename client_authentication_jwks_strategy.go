@@ -6,6 +6,7 @@ package fosite
 import (
 	"context"
 	"encoding/json"
+	"io"
 	"time"
 
 	"github.com/dgraph-io/ristretto"
@@ -119,7 +120,7 @@ func (s *DefaultJWKSFetcherStrategy) Resolve(ctx context.Context, location strin
 		}
 
 		var set jose.JSONWebKeySet
-		if err := json.NewDecoder(response.Body).Decode(&set); err != nil {
+		if err := json.NewDecoder(io.LimitReader(response.Body, maxJWKSBytes)).Decode(&set); err != nil {
 			return nil, errorsx.WithStack(ErrServerError.WithHintf("Unable to decode JSON Web Keys from location '%s'. Please check for typos and if the URL returns valid JSON.", location).WithWrap(err).WithDebug(err.Error()))
 		}
 
@@ -133,3 +134,5 @@ func (s *DefaultJWKSFetcherStrategy) Resolve(ctx context.Context, location strin
 func (s *DefaultJWKSFetcherStrategy) WaitForCache() {
 	s.cache.Wait()
 }
+
+const maxJWKSBytes = 10 << 20 // Match the 10 MiB remote key set limit in Hydra.

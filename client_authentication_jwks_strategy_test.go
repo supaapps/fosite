@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -175,4 +176,20 @@ func TestDefaultJWKSFetcherStrategy(t *testing.T) {
 		_, err := s.Resolve(context.Background(), ts.URL, true)
 		require.Error(t, err)
 	})
+}
+
+func TestJWKSReadLimit(t *testing.T) {
+	const body = `{"keys":[]}`
+	for _, extra := range []int{0, 1} {
+		server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			_, _ = w.Write([]byte(strings.Repeat(" ", maxJWKSBytes-len(body)+extra) + body))
+		}))
+		t.Cleanup(server.Close)
+		_, err := NewDefaultJWKSFetcherStrategy().Resolve(context.Background(), server.URL, false)
+		if extra == 0 {
+			require.NoError(t, err)
+		} else {
+			require.Error(t, err)
+		}
+	}
 }
