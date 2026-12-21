@@ -6,7 +6,7 @@ package pkce
 import (
 	"context"
 
-	"github.com/ory/fosite"
+	"github.com/supaapps/fosite"
 )
 
 type PKCERequestStorage interface {

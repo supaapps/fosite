@@ -15,11 +15,11 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/ory/fosite"
-	. "github.com/ory/fosite"
-	"github.com/ory/fosite/compose"
-	"github.com/ory/fosite/internal"
-	"github.com/ory/fosite/storage"
+	"github.com/supaapps/fosite"
+	. "github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/compose"
+	"github.com/supaapps/fosite/internal"
+	"github.com/supaapps/fosite/storage"
 )
 
 func TestIntrospectionResponseTokenUse(t *testing.T) {

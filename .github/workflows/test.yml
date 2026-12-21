@@ -28,6 +28,7 @@ jobs:
           check-latest: true
       - run: go version
       - run: go test -mod=readonly ./...
+      - run: ./scripts/test-consumer.sh
       - if: matrix.go == 'stable'
         run: go test -race -mod=readonly ./...
   vulnerabilities:

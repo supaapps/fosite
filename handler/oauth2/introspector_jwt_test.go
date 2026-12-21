@@ -10,13 +10,13 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ory/fosite/internal/gen"
+	"github.com/supaapps/fosite/internal/gen"
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/token/jwt"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/token/jwt"
 )
 
 func TestIntrospectJWT(t *testing.T) {

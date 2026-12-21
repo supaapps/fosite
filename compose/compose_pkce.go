@@ -4,9 +4,9 @@
 package compose
 
 import (
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/handler/oauth2"
-	"github.com/ory/fosite/handler/pkce"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/handler/oauth2"
+	"github.com/supaapps/fosite/handler/pkce"
 )
 
 // OAuth2PKCEFactory creates a PKCE handler.

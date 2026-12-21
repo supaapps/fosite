@@ -12,7 +12,7 @@ import (
 	"strconv"
 	"time"
 
-	"github.com/ory/fosite"
+	"github.com/supaapps/fosite"
 )
 
 type IDTokenHandleHelper struct {

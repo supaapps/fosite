@@ -7,7 +7,7 @@ import (
 	"github.com/pkg/errors"
 	"golang.org/x/text/language"
 
-	"github.com/ory/fosite/i18n"
+	"github.com/supaapps/fosite/i18n"
 	"github.com/ory/x/errorsx"
 )
 

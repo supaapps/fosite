@@ -3,7 +3,7 @@
 
 package oauth2
 
-import "github.com/ory/fosite"
+import "github.com/supaapps/fosite"
 
 type LifespanConfigProvider interface {
 	fosite.AccessTokenLifespanProvider

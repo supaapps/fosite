@@ -9,11 +9,11 @@ import (
 
 	"github.com/ory/x/errorsx"
 
-	"github.com/ory/fosite/storage"
+	"github.com/supaapps/fosite/storage"
 
 	"github.com/pkg/errors"
 
-	"github.com/ory/fosite"
+	"github.com/supaapps/fosite"
 )
 
 // HandleTokenEndpointRequest implements
