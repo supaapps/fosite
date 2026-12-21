@@ -10,16 +10,16 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ory/fosite/internal"
-	"github.com/ory/fosite/internal/gen"
+	"github.com/supaapps/fosite/internal"
+	"github.com/supaapps/fosite/internal/gen"
 
 	"github.com/golang/mock/gomock"
 	"github.com/stretchr/testify/assert"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/handler/oauth2"
-	"github.com/ory/fosite/storage"
-	"github.com/ory/fosite/token/jwt"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/handler/oauth2"
+	"github.com/supaapps/fosite/storage"
+	"github.com/supaapps/fosite/token/jwt"
 )
 
 func makeOpenIDConnectImplicitHandler(minParameterEntropy int) OpenIDConnectImplicitHandler {

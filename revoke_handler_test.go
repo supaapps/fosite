@@ -15,8 +15,8 @@ import (
 	"github.com/pkg/errors"
 	"github.com/stretchr/testify/assert"
 
-	. "github.com/ory/fosite"
-	"github.com/ory/fosite/internal"
+	. "github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/internal"
 )
 
 func TestNewRevocationRequest(t *testing.T) {

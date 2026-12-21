@@ -16,15 +16,15 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ory/fosite/handler/oauth2"
+	"github.com/supaapps/fosite/handler/oauth2"
 
 	"github.com/go-jose/go-jose/v3"
 	"github.com/go-jose/go-jose/v3/jwt"
 	"github.com/golang/mock/gomock"
 	"github.com/stretchr/testify/suite"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/internal"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/internal"
 )
 
 // Define the suite, and absorb the built-in basic suite

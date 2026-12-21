@@ -12,21 +12,21 @@ import (
 	"testing"
 	"time"
 
-	"github.com/ory/fosite/internal"
-	"github.com/ory/fosite/internal/gen"
+	"github.com/supaapps/fosite/internal"
+	"github.com/supaapps/fosite/internal/gen"
 
 	"github.com/go-jose/go-jose/v3"
 	"github.com/gorilla/mux"
 	goauth "golang.org/x/oauth2"
 	"golang.org/x/oauth2/clientcredentials"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/handler/oauth2"
-	"github.com/ory/fosite/handler/openid"
-	"github.com/ory/fosite/integration/clients"
-	"github.com/ory/fosite/storage"
-	"github.com/ory/fosite/token/hmac"
-	"github.com/ory/fosite/token/jwt"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/handler/oauth2"
+	"github.com/supaapps/fosite/handler/openid"
+	"github.com/supaapps/fosite/integration/clients"
+	"github.com/supaapps/fosite/storage"
+	"github.com/supaapps/fosite/token/hmac"
+	"github.com/supaapps/fosite/token/jwt"
 )
 
 const (

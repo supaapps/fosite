@@ -13,8 +13,8 @@ import (
 	"github.com/mohae/deepcopy"
 	"github.com/pkg/errors"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/token/jwt"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/token/jwt"
 	"github.com/ory/go-convenience/stringslice"
 )
 

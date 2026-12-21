@@ -30,8 +30,8 @@ package main
 import (
 	"net/http"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/handler/oauth2"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/handler/oauth2"
 )
 
 type tokenHandler struct {
@@ -94,9 +94,9 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/compose"
-	"github.com/ory/fosite/storage"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/compose"
+	"github.com/supaapps/fosite/storage"
 )
 
 func main() {

@@ -11,19 +11,19 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/ory/fosite/internal/gen"
+	"github.com/supaapps/fosite/internal/gen"
 
-	"github.com/ory/fosite/handler/openid"
-	"github.com/ory/fosite/internal"
-	"github.com/ory/fosite/token/jwt"
+	"github.com/supaapps/fosite/handler/openid"
+	"github.com/supaapps/fosite/internal"
+	"github.com/supaapps/fosite/token/jwt"
 
 	"github.com/pkg/errors"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	goauth "golang.org/x/oauth2"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/compose"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/compose"
 )
 
 type formPostTestCase struct {

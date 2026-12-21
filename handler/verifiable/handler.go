@@ -7,7 +7,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/ory/fosite"
+	"github.com/supaapps/fosite"
 	"github.com/ory/x/errorsx"
 )
 

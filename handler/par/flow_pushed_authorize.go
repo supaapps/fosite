@@ -10,8 +10,8 @@ import (
 	"net/url"
 	"time"
 
-	"github.com/ory/fosite"
-	"github.com/ory/fosite/token/hmac"
+	"github.com/supaapps/fosite"
+	"github.com/supaapps/fosite/token/hmac"
 	"github.com/ory/x/errorsx"
 )
 
