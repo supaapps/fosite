@@ -1,3 +1,25 @@
+# Supaapps Fosite releases
+
+## Supaapps v0.49.1
+
+First independent Supaapps release, based on [Ory Fosite v0.49.0](https://github.com/ory/fosite/tree/v0.49.0).
+Use Go 1.26 or newer. This release requires source changes for Ory consumers.
+
+```sh
+go get github.com/supaapps/fosite@v0.49.1
+```
+
+- Update imports to `github.com/supaapps/fosite` and migrate public key types to go-jose v4.1.9. See [migration instructions](https://github.com/supaapps/fosite/blob/v0.49.1/MIGRATION.md) and [Ory PR 892](https://github.com/ory/fosite/pull/892).
+- Update affected Go dependencies including OpenTelemetry, gRPC and x/net. See [PR 4](https://github.com/supaapps/fosite/pull/4).
+- Limit remote JWKS decoding to 10 MiB, adapted from [Hydra](https://github.com/ory/hydra/commit/aa1ee298).
+- Bound allocations when extracting HMAC signatures, from [Ory PR 890](https://github.com/ory/fosite/pull/890).
+- Synchronize memory store refresh-token revocation and reads, adapted from [Ory PR 856](https://github.com/ory/fosite/pull/856).
+
+The public parser supports multiple signing algorithms. Enforce your own signing policy when choosing verification keys.
+See [security reporting](https://github.com/supaapps/fosite/security/advisories/new) for confidential reports.
+
+## Historical Ory changelog
+
 **This file is no longer being updated and kept for historical reasons. Please check
 the [GitHub releases](https://github.com/ory/fosite/releases) instead!**
 
