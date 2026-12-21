@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/go-jose/go-jose/v3"
+	"github.com/go-jose/go-jose/v4"
 	"github.com/supaapps/fosite"
 	"github.com/supaapps/fosite/handler/rfc7523"
 	"github.com/supaapps/fosite/storage"
